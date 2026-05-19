@@ -107,7 +107,7 @@ class OrderControllerTest {
                         .with(withAuth("user", "USER"))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"userId":1,"items":[{"productId":1,"quantity":2}]}
+                                {"items":[{"productId":1,"quantity":2}]}
                                 """))
                 .andExpect(status().isCreated())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
@@ -122,7 +122,7 @@ class OrderControllerTest {
         mockMvc.perform(post("/api/orders")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"userId":1,"items":[]}
+                                {"items":[]}
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.title").value("Validation Failed"));

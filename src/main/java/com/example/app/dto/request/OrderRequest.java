@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Set;
 
 public record OrderRequest(
-        @NotNull Long userId,
         @NotEmpty @Valid Set<OrderItemRequest> items
 ) {
 
